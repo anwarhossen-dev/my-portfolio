@@ -1,4 +1,4 @@
-import { useState } from 'react';
+import { useEffect, useState } from 'react';
 import { motion, AnimatePresence } from 'framer-motion';
 import { FaVideo, FaTimes, FaCalendarAlt, FaEnvelope, FaUser, FaClock, FaGlobe, FaExternalLinkAlt } from 'react-icons/fa';
 import { PERSONAL_INFO } from '../constants';
@@ -13,6 +13,10 @@ const BookingModal = ({ isOpen, onClose }) => {
   const [agenda, setAgenda] = useState('');
   const [submitting, setSubmitting] = useState(false);
   const [status, setStatus] = useState('');
+
+  useEffect(() => {
+    if (isOpen) trackEvent('booking_modal_open');
+  }, [isOpen]);
 
   const openBookingPage = () => {
     if (!bookingUrl) return;
