@@ -1,4 +1,5 @@
 import { useState, useEffect } from 'react';
+import { trackEvent } from '../utils/analytics.js';
 import emailjs from '@emailjs/browser';
 import { motion } from 'framer-motion';
 import { PERSONAL_INFO, SOCIAL_LINKS } from '../constants';
@@ -183,6 +184,7 @@ const ContactSection = ({ onOpenBooking }) => {
 
       // --- Results & Final Delivery Fallback ---
       if (sentSuccessfully) {
+        trackEvent('generate_lead', { lead_method: usedService });
         showNotification(`✅ Success! Your message has been sent to anwarhossendeveloper21@gmail.com via ${usedService}.`, 'success');
         
         // Save to history
@@ -228,6 +230,7 @@ const ContactSection = ({ onOpenBooking }) => {
   };
 
   const sendWhatsApp = () => {
+    trackEvent('contact_whatsapp_click');
     const message = `Name: ${formData.name}%0AEmail: ${formData.email}%0ASubject: ${formData.subject}%0AMessage: ${formData.message}`;
     const whatsappUrl = `https://wa.me/${PERSONAL_INFO.phone.replace(/\s+/g, '')}?text=${message}`;
     window.open(whatsappUrl, '_blank');
