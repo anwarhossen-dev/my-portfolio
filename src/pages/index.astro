@@ -1,0 +1,14 @@
+---
+import Layout from '../layouts/Layout.astro';
+import App from '../App.jsx';
+---
+
+<Layout>
+  <App client:load />
+</Layout>
+
+<script>
+  import '../utils/errorHandler.js';
+  import { initializeAnalytics } from '../utils/analytics.js';
+  initializeAnalytics();
+</script>

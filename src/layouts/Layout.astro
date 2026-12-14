@@ -1,0 +1,88 @@
+---
+import '../index.css';
+
+interface Props {
+  title?: string;
+  description?: string;
+}
+
+const {
+  title = 'Md. Anwar Hossen — Forward-Deployed Engineer | Full-Stack Developer (ASP.NET Core, C#, React, Next.js, Node.js) | SQL Server & PostgreSQL | End-to-End Implementation & Client Delivery',
+  description = 'Forward-Deployed Engineer & Full-Stack Developer (ASP.NET Core, C#, React, Next.js, Node.js) specializing in SQL Server & PostgreSQL, end-to-end implementation, and client delivery.'
+} = Astro.props;
+---
+
+<!DOCTYPE html>
+<html lang="en" class="dark">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="theme-color" content="#06b6d4" />
+  <link rel="canonical" href="https://anwarhossen.vercel.app/" />
+  <link rel="sitemap" type="application/xml" title="Sitemap" href="/sitemap.xml" />
+  <meta name="google-site-verification" content="hZa15am4fv33bfDzqLpyKHmdCRsRmZA1A38atfZJIyk" />
+  <title>{title}</title>
+  <meta name="description" content={description} />
+  <meta name="keywords" content="Md. Anwar Hossen, Forward-Deployed Engineer, Full Stack Developer, ASP.NET Core, C#, React, Next.js, Node.js, SQL Server, PostgreSQL, End-to-End Implementation, Client Delivery, Bangladesh" />
+  <meta name="author" content="Md. Anwar Hossen" />
+  <meta name="robots" content="index, follow" />
+  <meta property="og:type" content="website" />
+  <meta property="og:url" content="https://anwarhossen.vercel.app/" />
+  <meta property="og:title" content="Md. Anwar Hossen — Forward-Deployed Engineer | Full-Stack Developer" />
+  <meta property="og:description" content="Full-Stack Developer (ASP.NET Core, C#, React, Next.js, Node.js) | SQL Server & PostgreSQL | End-to-End Implementation & Client Delivery." />
+  <meta property="og:image" content="https://anwarhossen.vercel.app/anwarhossen.jpg" />
+  <meta property="og:image:alt" content="Md. Anwar Hossen — Forward-Deployed Engineer & Full-Stack Developer" />
+  <meta property="og:locale" content="en_US" />
+  <meta property="og:site_name" content="Anwar Hossen Portfolio" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content="Md. Anwar Hossen — Forward-Deployed Engineer | Full-Stack Developer" />
+  <meta name="twitter:description" content="Full-Stack Developer (ASP.NET Core, C#, React, Next.js, Node.js) | SQL Server & PostgreSQL | End-to-End Implementation & Client Delivery." />
+  <meta name="twitter:image" content="https://anwarhossen.vercel.app/anwarhossen.jpg" />
+  <meta name="twitter:image:alt" content="Md. Anwar Hossen — Forward-Deployed Engineer & Full-Stack Developer" />
+  <link rel="icon" type="image/jpeg" href="/anwarhossen.jpg" />
+  <link rel="manifest" href="/manifest.json" />
+  <link rel="preload" as="image" href="/anwarhossen.jpg" type="image/jpeg" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;700;900&display=swap" />
+  <link rel="stylesheet" href="https://fonts.googleapis.com/icon?family=Material+Icons+Outlined" />
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css" />
+
+  <script is:inline>
+    (function () {
+      try {
+        const saved = localStorage.getItem('theme');
+        if (saved === 'light') {
+          document.documentElement.classList.remove('dark');
+        } else {
+          document.documentElement.classList.add('dark');
+        }
+      } catch (e) {}
+    })();
+  </script>
+
+  <script type="application/ld+json">
+    {
+      "@context": "https://schema.org",
+      "@type": "Person",
+      "name": "Md. Anwar Hossen",
+      "url": "https://anwarhossen.vercel.app/",
+      "image": "https://anwarhossen.vercel.app/anwarhossen.jpg",
+      "jobTitle": ["Forward-Deployed Engineer", "Full-Stack Developer", "ASP.NET Core Developer", "React & Next.js Developer"],
+      "worksFor": {
+        "@type": "Organization",
+        "name": "Genuine Technology & Research Ltd."
+      },
+      "knowsAbout": ["C#", "ASP.NET Core", "React.js", "Next.js", "Node.js", "Express.js", "TypeScript", "SQL Server", "PostgreSQL", "MongoDB", "Docker", "Google Cloud Load Balancing"],
+      "sameAs": [
+        "https://www.linkedin.com/in/anowar21/",
+        "https://github.com/anwarhossen-dev",
+        "https://www.facebook.com/MD.Anowarhossenkabir"
+      ]
+    }
+  </script>
+</head>
+<body class="bg-background-light dark:bg-background-dark text-slate-800 dark:text-slate-200 antialiased">
+  <slot />
+</body>
+</html>

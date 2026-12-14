@@ -29,7 +29,7 @@ const FAQSection = lazy(() => import('./components/FAQSection.jsx'));
 const LoadingFallback = () => null;
 
 function App() {
-  const [isLoading, setIsLoading] = useState(true);
+  const [isLoading, setIsLoading] = useState(false);
   const [isBookingOpen, setIsBookingOpen] = useState(false);
   const sectionIds = ['', 'about', 'services', 'skills', 'devops', 'education', 'experience', 'certificates', 'projects', 'contact'];
   const activeSection = useScrollSpy(sectionIds, 120);

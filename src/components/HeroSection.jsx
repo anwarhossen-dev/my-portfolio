@@ -1,6 +1,7 @@
 import { useEffect, useRef, lazy, Suspense } from 'react';
 import { PERSONAL_INFO, SOCIAL_LINKS } from '../constants';
 import { scrollToElement } from '../utils';
+import { trackEvent } from '../utils/analytics';
 import { Typewriter } from 'react-simple-typewriter';
 import { motion } from 'framer-motion';
 import { FaReact, FaGithub, FaLinkedinIn, FaWhatsapp, FaVideo, FaRocket, FaFileAlt } from 'react-icons/fa';
@@ -24,19 +25,19 @@ export const HeroSection = ({ onOpenBooking }) => {
   const firstName = nameParts[0];
 
   return (
-    <section className="relative pt-24 lg:pt-32 pb-12 lg:pb-16 flex flex-col items-center justify-center px-6 lg:px-16 gap-10 max-w-7xl mx-auto w-full overflow-hidden">
+    <section className="relative pt-24 lg:pt-28 pb-10 lg:pb-12 flex flex-col items-center justify-center px-6 lg:px-16 gap-8 max-w-7xl mx-auto w-full overflow-hidden">
       {/* Background Decorative Auras */}
       <div className="absolute top-1/4 -left-20 w-64 h-64 bg-primary/10 rounded-full blur-2xl pointer-events-none" />
       <div className="absolute bottom-1/4 -right-20 w-64 h-64 bg-secondary/10 rounded-full blur-2xl pointer-events-none" />
 
       {/* Main Hero Container */}
-      <div className="w-full flex flex-col lg:flex-row items-center justify-center gap-10 lg:gap-12">
+      <div className="w-full flex flex-col lg:flex-row items-center justify-center gap-8 lg:gap-12">
         {/* 1. Content Section (Left) */}
         <motion.div
           initial={{ opacity: 0, x: -50 }}
           animate={{ opacity: 1, x: 0 }}
           transition={{ duration: 0.8, ease: "easeOut" }}
-          className="flex-1 w-full text-left space-y-8 order-2 lg:order-1 relative z-10 lg:pt-2"
+          className="flex-1 w-full text-left space-y-6 order-2 lg:order-1 relative z-10 lg:pt-2"
         >
           <div className="flex flex-wrap items-center gap-4"> 
             <div className="inline-flex items-center gap-2 px-4 py-2 rounded-full bg-primary/10 text-primary-dark dark:text-primary border border-primary/20 shadow-sm">
@@ -63,11 +64,10 @@ export const HeroSection = ({ onOpenBooking }) => {
               <span className="text-primary font-mono">&lt;</span>
               <Typewriter
                 words={[
-                  "Full Stack Developer","Full Stack Developer & Software Engineer",
-                  "Next.js Specialist",
-                  "Software Engineer",
-                  "MERN Stack Architect",
-                  "ASP.NET Core Developer"
+                  "Forward-Deployed Engineer",
+                  "Full-Stack Developer",
+                  "ASP.NET Core & C# Engineer",
+                  "React & Next.js Specialist"
                 ]}
                 loop={0}
                 cursor
@@ -81,28 +81,41 @@ export const HeroSection = ({ onOpenBooking }) => {
           </div>
 
           <p className="text-slate-500 dark:text-slate-400 text-lg leading-relaxed max-w-xl">
-            Passionate <span className="text-slate-900 dark:text-white font-black underline decoration-primary/30">Software Engineer & Full Stack Specialist</span>. Building scalable web applications using Next.js, React, Node.js, MERN stack, and ASP.NET Core.
+            <span className="text-slate-900 dark:text-white font-black underline decoration-primary/30">Forward-Deployed Engineer &amp; Full-Stack Developer</span> specializing in ASP.NET Core, C#, React, Next.js, Node.js, SQL Server &amp; PostgreSQL — focused on end-to-end implementation and client delivery.
           </p>
 
-          <div className="flex flex-col sm:flex-row flex-wrap items-center gap-4 pt-4 w-full sm:w-auto">
-            <motion.button
-              onClick={onOpenBooking}
-              whileHover={{ scale: 1.05, y: -5 }}
-              whileTap={{ scale: 0.95 }}
-              className="w-full sm:w-auto flex items-center justify-center gap-3 px-8 py-4 rounded-2xl bg-gradient-to-r from-cyan-500 to-blue-600 text-white font-black shadow-lg shadow-cyan-500/25 transition-all"
+          <div className="grid grid-cols-1 sm:grid-cols-2 lg:flex lg:flex-wrap items-center gap-3 pt-2 w-full">
+            <motion.a
+              href={`${SOCIAL_LINKS.whatsapp}?text=${encodeURIComponent("Hi Anwar, I visited your portfolio and would like to discuss a project.")}`}
+              target="_blank"
+              rel="noopener noreferrer"
+              onClick={() => trackEvent('hero_whatsapp_click', { location: 'hero_primary_cta' })}
+              whileHover={{ scale: 1.03, y: -2 }}
+              whileTap={{ scale: 0.97 }}
+              className="flex items-center justify-center gap-2.5 px-5 py-3.5 rounded-xl bg-gradient-to-r from-emerald-500 to-green-600 text-white text-sm font-black shadow-lg shadow-emerald-500/25 transition-all"
             >
-              <FaVideo className="text-lg text-white" />
-              <span>Book Google Meet</span>
-            </motion.button>
+              <FaWhatsapp className="text-lg text-white" />
+              <span>Chat on WhatsApp</span>
+            </motion.a>
 
             <motion.button
               onClick={handleContactClick}
-              whileHover={{ scale: 1.05, y: -5 }}
-              whileTap={{ scale: 0.95 }}
-              className="w-full sm:w-auto flex items-center justify-center gap-3 px-8 py-4 rounded-2xl bg-slate-900 dark:bg-white text-white dark:text-slate-900 font-black shadow-2xl transition-all"
+              whileHover={{ scale: 1.03, y: -2 }}
+              whileTap={{ scale: 0.97 }}
+              className="flex items-center justify-center gap-2.5 px-5 py-3.5 rounded-xl bg-slate-900 dark:bg-white text-white dark:text-slate-900 text-sm font-black shadow-xl transition-all"
             >
               <span>Start a Project</span>
-              <FaRocket className="text-base" />
+              <FaRocket className="text-sm" />
+            </motion.button>
+
+            <motion.button
+              onClick={onOpenBooking}
+              whileHover={{ scale: 1.03, y: -2 }}
+              whileTap={{ scale: 0.97 }}
+              className="flex items-center justify-center gap-2.5 px-5 py-3.5 rounded-xl border-2 border-cyan-500/40 bg-cyan-500/10 text-cyan-700 dark:text-cyan-300 text-sm font-black hover:bg-cyan-500/20 transition-all"
+            >
+              <FaVideo className="text-sm" />
+              <span>Book a Call</span>
             </motion.button>
 
             <motion.a
@@ -110,11 +123,12 @@ export const HeroSection = ({ onOpenBooking }) => {
               download="Anwar_Hossen_Resume.pdf"
               target="_blank"
               rel="noopener noreferrer"
-              whileHover={{ scale: 1.05, y: -5 }}
-              whileTap={{ scale: 0.95 }}
-              className="w-full sm:w-auto flex items-center justify-center gap-3 px-8 py-4 rounded-2xl border-2 border-slate-200 dark:border-slate-700 text-slate-700 dark:text-slate-300 font-black hover:bg-slate-100 dark:hover:bg-slate-800 transition-all"
+              onClick={() => trackEvent('resume_download', { location: 'hero' })}
+              whileHover={{ scale: 1.03, y: -2 }}
+              whileTap={{ scale: 0.97 }}
+              className="flex items-center justify-center gap-2.5 px-5 py-3.5 rounded-xl border-2 border-slate-200 dark:border-slate-700 text-slate-700 dark:text-slate-300 text-sm font-black hover:bg-slate-100 dark:hover:bg-slate-800 transition-all"
             >
-              <FaFileAlt className="text-base" />
+              <FaFileAlt className="text-sm" />
               <span>Get Resume</span>
             </motion.a>
           </div>
@@ -148,6 +162,7 @@ export const HeroSection = ({ onOpenBooking }) => {
               target="_blank" 
               rel="noopener noreferrer" 
               aria-label="WhatsApp Contact"
+              onClick={() => trackEvent('hero_whatsapp_click', { location: 'hero_social_bar' })}
               whileHover={{ scale: 1.1, y: -3 }}
               whileTap={{ scale: 0.9 }}
               className="w-11 h-11 rounded-2xl bg-slate-100 dark:bg-slate-800/80 border border-slate-200 dark:border-slate-700 flex items-center justify-center text-slate-700 dark:text-slate-300 hover:text-green-400 hover:border-green-400/50 shadow-sm transition-all"

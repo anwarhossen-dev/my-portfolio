@@ -73,6 +73,29 @@ const ProjectModal = ({ project, isOpen, onClose }) => {
                 <p className="text-slate-600 dark:text-slate-400 leading-relaxed text-lg">
                   {project.description}
                 </p>
+
+                {(project.problem || project.solution || project.impact) && (
+                  <div className="grid gap-3 pt-2">
+                    {project.problem && (
+                      <div className="p-4 rounded-2xl bg-rose-500/5 border border-rose-500/20">
+                        <span className="text-xs font-black uppercase tracking-widest text-rose-500">Problem</span>
+                        <p className="mt-1 text-sm text-slate-600 dark:text-slate-300">{project.problem}</p>
+                      </div>
+                    )}
+                    {project.solution && (
+                      <div className="p-4 rounded-2xl bg-cyan-500/5 border border-cyan-500/20">
+                        <span className="text-xs font-black uppercase tracking-widest text-cyan-500">Solution</span>
+                        <p className="mt-1 text-sm text-slate-600 dark:text-slate-300">{project.solution}</p>
+                      </div>
+                    )}
+                    {project.impact && (
+                      <div className="p-4 rounded-2xl bg-emerald-500/5 border border-emerald-500/20">
+                        <span className="text-xs font-black uppercase tracking-widest text-emerald-500">Business Impact</span>
+                        <p className="mt-1 text-sm text-slate-600 dark:text-slate-300">{project.impact}</p>
+                      </div>
+                    )}
+                  </div>
+                )}
                 
                 <h4 className="text-xl font-bold text-slate-900 dark:text-white mb-4 flex items-center gap-2">
                   <span className="material-icons-outlined text-primary">terminal</span>
@@ -191,7 +214,7 @@ const ProjectCard = forwardRef(({ project, onViewMore, onHover, onLeave }, ref) 
           </motion.div>
         )}
         <div className="absolute inset-0 bg-gradient-to-t from-slate-900/80 via-transparent to-transparent z-20" />
-        <div className="absolute top-3 left-3 z-30 px-2.5 py-1 rounded-lg bg-white/10 backdrop-blur-md border border-white/20 text-white text-[9px] font-bold uppercase tracking-widest">
+        <div className="absolute top-3 left-3 z-30 px-2.5 py-1 rounded-lg bg-slate-900/80 backdrop-blur-md border border-white/20 text-white text-[9px] font-bold uppercase tracking-widest shadow-md">
           {project.category}
         </div>
       </div>

@@ -12,7 +12,7 @@ const Chatbot = () => {
   const [isHovered, setIsHovered] = useState(false);
   const [messages, setMessages] = useState([
     {
-      text: `Hi! I'm Claude 3.5 Sonnet, ${PERSONAL_INFO.name}'s intelligent portfolio assistant. I can tell you about his products, skills, current work, WhatsApp (${PERSONAL_INFO.phone}), and contact info. How can I help you?`,
+      text: `Hi! I'm ${PERSONAL_INFO.name}'s Portfolio Assistant. I can help you explore his projects, technical skills, services, experience, and direct contact options (WhatsApp: ${PERSONAL_INFO.phone}). How can I help you today?`,
       type: 'bot',
       id: 1
     }
@@ -118,13 +118,19 @@ const Chatbot = () => {
       else if (text.includes('skill') || text.includes('tech') || text.includes('stack') || text.includes('দক্ষতা') || text.includes('টেকনোলজি') || text.includes('claude') || text.includes('gemini')) {
         response = `⚡ Technical Expertise:\n• Frontend: React.js, JavaScript, Next.js, Tailwind CSS, Bootstrap 5\n• Backend: ASP.NET Core, C#, Node.js, Express.js\n• Databases: MS SQL Server, MongoDB, PostgreSQL, Entity Framework\n• AI Workflows: Gemini CLI (98% mastery), Claude 3.5 Sonnet, ChatGPT, OpenAI & Anthropic APIs`;
       }
-      // Greetings & Friendly Intro
-      else if (text.includes('hello') || text.includes('hi') || text.includes('hey') || text.includes('হ্যালো') || text.includes('হাই') || text.includes('সালাম') || text.includes('assalamu')) {
-        response = `Hello! 👋 I am MD. Anwar Hossen's AI Portfolio Assistant. I have full knowledge of Anwar's products, skills, current work, WhatsApp (${PERSONAL_INFO.phone}), and contact info. How can I help you today?`;
+      // Services & Hiring
+      else if (/\b(service|services|hire|freelance|build|website|api|price|cost|quote)\b/i.test(text) || text.includes('সার্ভিস') || text.includes('কাজ করাতে')) {
+        response = `🛠️ ${PERSONAL_INFO.name} offers Full-Stack Web Development (React, Next.js, Node.js, ASP.NET Core, MS SQL Server & MongoDB).\n\nWant to discuss your project? Message directly on WhatsApp (${PERSONAL_INFO.phone}) or use the Contact form below.`;
+        action = () => scrollToElement('contact');
       }
-      // General Fallback
+      // Greetings & Friendly Intro (word-boundary safe so "this" does not match "hi")
+      else if (/\b(hello|hi|hey|assalamu|salam)\b/i.test(text) || text.includes('হ্যালো') || text.includes('হাই') || text.includes('সালাম')) {
+        response = `Hello! 👋 I am ${PERSONAL_INFO.name}'s Portfolio Assistant. Ask me about his projects, skills, experience, services, or WhatsApp (${PERSONAL_INFO.phone}). How can I help you today?`;
+      }
+      // General Fallback with direct forward link so unanswered questions reach Anwar
       else {
-        response = `I have complete information about MD. Anwar Hossen. You can ask me about:\n• 📱 WhatsApp & Phone Number (${PERSONAL_INFO.phone})\n• 🚀 Products & Projects\n• 💼 Current Job & Work\n• 🎓 Education & Certifications\n• ⚡ Technical & AI Skills`;
+        const waForwardUrl = `${SOCIAL_LINKS.whatsapp}?text=${encodeURIComponent(`Hi Anwar, I asked your portfolio assistant: "${input}"`)}`;
+        response = `I don't have an exact answer for "${input}" right now, but I can forward it directly to ${PERSONAL_INFO.name}!\n\n• 💬 Send on WhatsApp: ${waForwardUrl}\n• 📧 Email: ${PERSONAL_INFO.email}\n\nOr ask me about Projects, Skills, Experience, Education, or Contact info.`;
       }
     }
 
@@ -159,7 +165,7 @@ const Chatbot = () => {
   };
 
   return (
-    <div className="fixed bottom-6 right-24 z-50">
+    <div className="fixed bottom-5 right-5 sm:right-24 z-40">
       <AnimatePresence>
         {/* Proactive Greeting Bubble */}
         {showGreeting && !isOpen && (
@@ -167,7 +173,7 @@ const Chatbot = () => {
             initial={{ opacity: 0, x: 20, scale: 0.8 }}
             animate={{ opacity: 1, x: 0, scale: 1 }}
             exit={{ opacity: 0, x: 20, scale: 0.8 }}
-            className="absolute bottom-20 right-0 bg-white dark:bg-slate-800 p-4 rounded-2xl rounded-br-none shadow-2xl border border-purple-500/20 min-w-[200px]"
+            className="hidden lg:block absolute bottom-20 right-0 bg-white dark:bg-slate-800 p-4 rounded-2xl rounded-br-none shadow-2xl border border-purple-500/20 min-w-[220px]"
           >
             <button 
               onClick={() => setShowGreeting(false)}
@@ -181,7 +187,7 @@ const Chatbot = () => {
                 <span className="material-icons-outlined text-sm">auto_awesome</span>
               </div>
               <p className="text-xs font-bold text-slate-700 dark:text-slate-300">
-                Claude 3.5 is online. How can I help?
+                Anwar&apos;s Assistant is online. How can I help?
               </p>
             </div>
           </motion.div>
@@ -195,7 +201,7 @@ const Chatbot = () => {
             exit={{ opacity: 0, y: 10 }}
             className="absolute bottom-20 right-0 bg-purple-900 text-white px-4 py-2 rounded-xl text-[10px] font-black uppercase tracking-widest whitespace-nowrap shadow-xl border border-white/10"
           >
-            Ask Claude Assistant
+            Ask Portfolio Assistant
           </motion.div>
         )}
 
@@ -214,10 +220,10 @@ const Chatbot = () => {
                   <span className="material-icons-outlined text-white">psychology</span>
                 </div>
                 <div>
-                  <h3 className="font-black text-xs uppercase tracking-widest">Claude 3.5 Sonnet</h3>
+                  <h3 className="font-black text-xs uppercase tracking-widest">Portfolio Assistant</h3>
                   <div className="flex items-center gap-1.5">
                     <span className="w-1.5 h-1.5 bg-emerald-400 rounded-full animate-pulse"></span>
-                    <span className="text-[10px] font-bold opacity-80 tracking-tighter">Powered by Anthropic</span>
+                    <span className="text-[10px] font-bold opacity-80 tracking-tighter">Instant Answers &amp; Direct Contact</span>
                   </div>
                 </div>
               </div>
@@ -262,7 +268,7 @@ const Chatbot = () => {
                 <div className="flex justify-start">
                   <div className="text-[10px] font-mono text-purple-600 flex items-center gap-2 bg-purple-500/5 px-3 py-1 rounded-full border border-purple-500/10">
                     <span className="animate-spin material-icons-outlined text-[12px]">auto_awesome</span>
-                    <span>Claude is thinking...</span>
+                    <span>Thinking...</span>
                   </div>
                 </div>
               )}

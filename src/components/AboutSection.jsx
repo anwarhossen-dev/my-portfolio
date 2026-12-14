@@ -17,28 +17,28 @@ const AboutSection = () => {
   const aboutCards = [
     {
       title: "Who I Am",
-      content: "Full Stack & MERN Stack Developer based in Bangladesh, passionate about engineering scalable, high-performance web systems.",
+      content: "Forward-Deployed Engineer & Full-Stack Developer at Genuine Technology & Research Ltd., bridging product engineering and real-world client needs.",
       icon: "person",
       gradient: "from-cyan-500 to-blue-500",
       delay: 0
     },
     {
       title: "What I Do",
-      content: "Building full-stack web applications with React, Next.js, Node.js, Express, MongoDB, and ASP.NET Core APIs.",
+      content: "Translating business requirements into production features with C#, ASP.NET Core, React.js, Next.js, Node.js, and RESTful APIs.",
       icon: "code",
       gradient: "from-purple-500 to-pink-500",
       delay: 150
     },
     {
-      title: "My Goals",
-      content: "Crafting clean, maintainable code with scalable architecture, microservices, and exceptional user experiences.",
+      title: "Data & Reliability",
+      content: "Integrating relational & NoSQL databases (MS SQL Server, PostgreSQL, MongoDB), troubleshooting production issues, and supporting live rollouts.",
       icon: "emoji_events",
       gradient: "from-emerald-500 to-teal-500",
       delay: 300
     },
     {
-      title: "My Passions",
-      content: "Exploring AI integrations, automation workflows, open-source contribution, and continuous tech advancement.",
+      title: "Core Stack",
+      content: "C#, ASP.NET Core, React.js, Next.js, Node.js, Express.js, JS/TS, Tailwind CSS, SQL Server, PostgreSQL, MongoDB, Git & Docker.",
       icon: "auto_awesome",
       gradient: "from-orange-500 to-amber-500",
       delay: 450
@@ -93,12 +93,14 @@ const AboutSection = () => {
         />
         
         <motion.p 
-          className="text-slate-600 dark:text-slate-400 text-lg max-w-3xl mt-6 leading-relaxed"
+          className="text-slate-600 dark:text-slate-400 text-lg max-w-4xl mt-6 leading-relaxed"
           variants={textReveal}
         >
-          I'm a passionate MERN Stack Developer with a love for creating innovative web solutions. 
-          My journey in tech is driven by curiosity and a desire to build meaningful digital experiences.
+          Forward-Deployed Engineer and Full-Stack Developer with hands-on experience building, integrating, and supporting production web applications and enterprise workflows. Working at Genuine Technology &amp; Research Ltd., I bridge product engineering and real-world client needs—translating business requirements into working features, integrating RESTful APIs and relational/NoSQL databases (MS SQL Server, PostgreSQL, MongoDB), troubleshooting production issues, and supporting live rollouts.
         </motion.p>
+        <p className="text-sm font-semibold text-slate-700 dark:text-slate-300 max-w-4xl mt-4">
+          <span className="text-purple-600 dark:text-purple-400 font-bold">Core Stack:</span> C#, ASP.NET Core, React.js, Next.js, Node.js, Express.js, JavaScript/TypeScript, Tailwind CSS, SQL Server, PostgreSQL, MongoDB, Git &amp; Docker.
+        </p>
       </motion.div>
 
       {/* About Cards */}

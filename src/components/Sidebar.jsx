@@ -52,7 +52,7 @@ const Sidebar = ({ onOpenBooking }) => {
       initial={{ x: 100, opacity: 0 }}
       animate={{ x: 0, opacity: 1 }}
       transition={{ type: 'spring', stiffness: 260, damping: 20, delay: 0.8 }}
-      className="hidden lg:flex fixed right-8 top-32 z-50 flex-col items-center gap-6"
+      className="hidden 2xl:flex fixed right-6 top-32 z-40 flex-col items-center gap-6"
     >
       {/* Smart Circular Scroll Indicator */}
       <div className="relative w-16 h-16 flex items-center justify-center">
