@@ -3,6 +3,7 @@ import { motion, AnimatePresence } from 'framer-motion';
 import { PROJECTS } from '../constants';
 import { useScrollReveal } from '../hooks/useAnimations';
 import { fadeInUp, staggerContainer } from '../utils/animations';
+import { trackEvent } from '../utils/analytics';
 
 const ProjectModal = ({ project, isOpen, onClose }) => {
   if (!isOpen || !project) return null;
@@ -227,10 +228,23 @@ const ProjectCard = forwardRef(({ project, onViewMore, onHover, onLeave }, ref) 
           {project.shortDescription}
         </p>
         <div className="flex items-center gap-3 pt-2">
-          <button onClick={() => onViewMore(project)} className="flex-1 px-4 py-2 rounded-xl bg-slate-900 dark:bg-white text-white dark:text-slate-900 text-xs font-bold hover:bg-primary dark:hover:bg-primary dark:hover:text-white transition-all shadow-md">
+          <button
+            onClick={() => {
+              trackEvent('project_details_click', { project_title: project.title, project_category: project.category });
+              onViewMore(project);
+            }}
+            className="flex-1 px-4 py-2 rounded-xl bg-slate-900 dark:bg-white text-white dark:text-slate-900 text-xs font-bold hover:bg-primary dark:hover:bg-primary dark:hover:text-white transition-all shadow-md"
+          >
             Details
           </button>
-          <a href={project.liveUrl} target="_blank" rel="noopener noreferrer" aria-label="View live site" className="w-9 h-9 rounded-xl border border-slate-200 dark:border-slate-700 flex items-center justify-center text-slate-600 dark:text-slate-300 hover:text-primary transition-all">
+          <a
+            href={project.liveUrl}
+            target="_blank"
+            rel="noopener noreferrer"
+            aria-label="View live site"
+            onClick={() => trackEvent('project_live_click', { project_title: project.title, project_category: project.category })}
+            className="w-9 h-9 rounded-xl border border-slate-200 dark:border-slate-700 flex items-center justify-center text-slate-600 dark:text-slate-300 hover:text-primary transition-all"
+          >
             <span className="material-icons-outlined text-sm">launch</span>
           </a>
         </div>

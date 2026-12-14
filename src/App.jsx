@@ -5,13 +5,14 @@ import CosmicBackground from './components/CosmicBackground.jsx';
 import Sidebar from './components/Sidebar.jsx';
 import Header from './components/Header.jsx';
 import ScrollToTop from './components/ScrollToTop.jsx';
-import Chatbot from './components/Chatbot.jsx';
-import CustomCursor from './components/CustomCursor.jsx';
 import HeroSection from './components/HeroSection.jsx';
 import LazySection from './components/LazySection.jsx';
-import BookingModal from './components/BookingModal.jsx';
 import { useScrollSpy } from './hooks/useScrollSpy.js';
 import { getThemePreference, setThemePreference } from './utils';
+
+const Chatbot = lazy(() => import('./components/Chatbot.jsx'));
+const CustomCursor = lazy(() => import('./components/CustomCursor.jsx'));
+const BookingModal = lazy(() => import('./components/BookingModal.jsx'));
 
 import AboutSection from './components/AboutSection.jsx';
 import ServicesSection from './components/ServicesSection.jsx';
@@ -19,25 +20,33 @@ import SkillsSection from './components/SkillsSection.jsx';
 import ProjectsSection from './components/ProjectsSection.jsx';
 import ContactSection from './components/ContactSection.jsx';
 import Footer from './components/Footer.jsx';
-
-const DevOpsSection = lazy(() => import('./components/DevOpsSection.jsx'));
-const EducationSection = lazy(() => import('./components/EducationSection.jsx'));
-const ExperienceSection = lazy(() => import('./components/ExperienceSection.jsx'));
-const CertificatesSection = lazy(() => import('./components/CertificatesSection.jsx'));
-const FAQSection = lazy(() => import('./components/FAQSection.jsx'));
+import DevOpsSection from './components/DevOpsSection.jsx';
+import EducationSection from './components/EducationSection.jsx';
+import ExperienceSection from './components/ExperienceSection.jsx';
+import CertificatesSection from './components/CertificatesSection.jsx';
+import FAQSection from './components/FAQSection.jsx';
 
 const LoadingFallback = () => null;
+const SECTION_IDS = ['', 'about', 'services', 'skills', 'devops', 'education', 'experience', 'certificates', 'projects', 'contact'];
 
 function App() {
-  const [isLoading, setIsLoading] = useState(false);
+  const [isLoading, setIsLoading] = useState(true);
   const [isBookingOpen, setIsBookingOpen] = useState(false);
-  const sectionIds = ['', 'about', 'services', 'skills', 'devops', 'education', 'experience', 'certificates', 'projects', 'contact'];
-  const activeSection = useScrollSpy(sectionIds, 120);
+  const [showWidgets, setShowWidgets] = useState(false);
+  const activeSection = useScrollSpy(SECTION_IDS, 120);
 
   useEffect(() => {
     // Initialize theme on app load
     const savedTheme = getThemePreference();
     setThemePreference(savedTheme);
+
+    // Defer non-critical floating widgets until browser is idle
+    if (typeof window !== 'undefined' && 'requestIdleCallback' in window) {
+      const idleId = window.requestIdleCallback(() => setShowWidgets(true), { timeout: 1500 });
+      return () => window.cancelIdleCallback(idleId);
+    }
+    const timer = setTimeout(() => setShowWidgets(true), 800);
+    return () => clearTimeout(timer);
   }, []);
 
   return (
@@ -150,18 +159,26 @@ function App() {
         {/* Scroll to Top Button */}
         <ScrollToTop />
         
-        {/* Chatbot Assistant */}
-        <Suspense fallback={null}>
-          <Chatbot />
-        </Suspense>
+        {/* Chatbot Assistant (Deferred after idle) */}
+        {showWidgets && (
+          <Suspense fallback={null}>
+            <Chatbot />
+          </Suspense>
+        )}
 
-        {/* Custom Interactive Cursor */}
-        <Suspense fallback={null}>
-          <CustomCursor />
-        </Suspense>
+        {/* Custom Interactive Cursor (Deferred after idle) */}
+        {showWidgets && (
+          <Suspense fallback={null}>
+            <CustomCursor />
+          </Suspense>
+        )}
 
-        {/* Google Calendar & Google Meet Booking Modal */}
-        <BookingModal isOpen={isBookingOpen} onClose={() => setIsBookingOpen(false)} />
+        {/* Google Calendar & Google Meet Booking Modal (Loaded on demand) */}
+        {isBookingOpen && (
+          <Suspense fallback={null}>
+            <BookingModal isOpen={isBookingOpen} onClose={() => setIsBookingOpen(false)} />
+          </Suspense>
+        )}
       </div>
     </ErrorBoundary>
   );

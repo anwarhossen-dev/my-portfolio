@@ -79,6 +79,21 @@ export const SKILLS = {
 export const PROJECTS = [
   {
     id: 1,
+    title: 'Enterprise ERP & HRM System',
+    category: 'Next.js',
+    shortDescription: 'Enterprise ERP & Human Resource Management platform built with Next.js, React.js, Express.js, Prisma, and PostgreSQL.',
+    description: 'An enterprise-grade ERP & HRM software solution built with Next.js, React.js, Express.js, Prisma, and PostgreSQL to streamline human resource operations, employee lifecycle management, attendance & leave tracking, payroll processing, and role-based access control.',
+    problem: 'Organizations struggled with fragmented spreadsheets and slow manual HR, attendance, and payroll approvals.',
+    solution: 'Engineered modular Next.js & React.js interfaces backed by Express.js APIs, Prisma ORM, and PostgreSQL with clean role-based dashboards.',
+    impact: 'Improved system performance by ~80% and accelerated enterprise client rollout by ~70%.',
+    image: 'https://images.unsplash.com/photo-1551288049-bebda4e38f71?w=600&h=400&fit=crop',
+    technologies: ['Next.js', 'React.js', 'Express.js', 'Prisma', 'PostgreSQL'],
+    liveUrl: 'https://quadbond.com',
+    githubUrl: 'https://github.com/anwarhossen-dev',
+    featured: true
+  },
+  {
+    id: 2,
     title: 'Local Chef Bazaar',
     category: 'MERN Stack',
     shortDescription: 'Full-stack food marketplace connecting local chefs with customers via real-time order tracking and secure payments.',
@@ -94,101 +109,20 @@ export const PROJECTS = [
     featured: true
   },
   {
-    id: 2,
+    id: 3,
     title: 'ARTIFY Website',
-    category: 'Frontend',
-    shortDescription: 'Responsive creative showcase engineered with React and Tailwind CSS for fast visual browsing and client inquiries.',
-    description: 'ARTIFY is a stunning, fully responsive portfolio website that showcases creative work through an elegant and modern design aesthetic. Built with React.js and styled using Tailwind CSS, this project demonstrates advanced frontend development skills with a focus on user experience and visual appeal.',
-    problem: 'Creative professionals needed a lightweight, mobile-first showcase that loads high-resolution galleries without sacrificing page speed.',
-    solution: 'Engineered a responsive React + Tailwind CSS interface with modular component architecture and optimized asset rendering.',
-    impact: 'Delivered sub-second UI transitions across mobile and desktop viewports, improving portfolio engagement and inquiry clarity.',
+    category: 'MERN Stack',
+    shortDescription: 'Artist-focused artwork showcase & content moderation platform with role-based access, React, Node.js, and MongoDB.',
+    description: 'ARTIFY is a full-stack creative artwork showcase and management platform. It enables artists to upload, categorize, and manage artworks with an admin dashboard for user, artwork, and content moderation with role-based access control.',
+    problem: 'Creative professionals needed a dedicated platform to upload, categorize, moderate, and showcase artworks securely.',
+    solution: 'Engineered a responsive React + Tailwind CSS interface backed by Node.js, Express.js, MongoDB, and Firebase role-based access.',
+    impact: 'Delivered smooth gallery browsing, artwork approval workflows, and centralized content moderation.',
     image: 'https://i.ibb.co.com/Z18112hy/71-P4fmg-Nmj-L.jpg',
     videoUrl: 'https://assets.mixkit.co/videos/preview/mixkit-graphic-designer-working-on-a-digital-tablet-4621-large.mp4',
-    technologies: ['React', 'Tailwind CSS', 'Vite'],
+    technologies: ['React', 'Node.js', 'Express.js', 'MongoDB', 'Firebase', 'Tailwind CSS'],
     liveUrl: 'https://tubular-sundae-69af35.netlify.app',
     githubUrl: 'https://github.com/anwarhossen-dev/ARTIFY-client',
-    featured: false
-  },
-  {
-    id: 3,
-    title: 'CareerTrack',
-    category: 'Next.js',
-    shortDescription: 'Full-stack student admission & document verification system powered by Next.js, TypeScript, Express, and PostgreSQL.',
-    description: 'This project focuses on organizing and managing admission-related information in a structured and efficient way. It includes student personal details, academic background, document verification status, and admission progress tracking.',
-    problem: 'Educational counselors tracked student applications across scattered spreadsheets, causing missed document deadlines and status confusion.',
-    solution: 'Architected a full-stack Next.js + TypeScript frontend backed by an Express REST API, Prisma ORM, and PostgreSQL for structured workflow tracking.',
-    impact: 'Centralized applicant profiles, document verification, and admission milestones into a single auditable dashboard.',
-    image: 'https://i.ibb.co.com/fGQcbTWD/Screenshot-2026-08-05-212827.png',
-    videoUrl: 'https://assets.mixkit.co/videos/preview/mixkit-hand-of-a-man-typing-on-a-computer-keyboard-40482-large.mp4',
-    technologies: ['Next.js', 'React.js', 'TypeScript', 'Tailwind CSS', 'Node.js', 'Express.js', 'PostgreSQL', 'Prisma ORM'],
-    liveUrl: 'https://careertrack-frontend-puce.vercel.app/',
-    githubUrl: 'https://github.com/anwarhossen-dev/CareerTrack.git',
-    featured: false
-  },
-  {
-    id: 4,
-    title: 'HERO.IO Management App',
-    category: 'Full Stack',
-    shortDescription: 'Collaborative task management app with real-time Socket.io updates, deadline tracking, and team dashboards.',
-    description: 'HERO.IO is an advanced collaborative task management application that revolutionizes team productivity through real-time updates and seamless communication. This sophisticated platform features comprehensive project management tools including task assignment, progress tracking, deadline management, team collaboration spaces, and interactive dashboards with data visualization.',
-    problem: 'Remote teams experienced sync delays when updating task statuses and needed live visibility into sprint bottlenecks.',
-    solution: 'Implemented real-time Socket.io event broadcasting with a React UI, Node.js backend, and PostgreSQL persistence for instant board updates.',
-    impact: 'Eliminated manual page refreshes and gave teams live visibility into task progress and upcoming deadlines.',
-    image: 'https://i.ibb.co.com/6c3DC3HJ/heroio.png',
-    videoUrl: 'https://assets.mixkit.co/videos/preview/mixkit-software-developer-working-on-code-at-his-computer-34533-large.mp4',
-    technologies: ['React', 'Socket.io', 'Node.js', 'PostgreSQL'],
-    liveUrl: 'https://taupe-moxie-6c1b13.netlify.app/',
-    githubUrl: 'https://github.com/anwarhossen-dev/B-12-A08-Hero-Apps',
     featured: true
-  },
-  
-  {
-    id: 5,
-    title: 'Emergency-Hotline',
-    category: 'JavaScript',
-    shortDescription: 'Rapid-access emergency response directory with geolocation support and multi-language crisis resources.',
-    description: 'Emergency-Hotline is a comprehensive emergency response platform providing quick access to emergency services, medical assistance, and crisis support with real-time location tracking and multi-language support.',
-    problem: 'Users in urgent situations struggle to locate verified emergency numbers and nearby response services quickly on mobile devices.',
-    solution: 'Built a fast, accessible web app integrating browser Geolocation API with one-tap emergency contact actions.',
-    impact: 'Reduced time-to-contact for critical medical, fire, and crisis helplines with clear mobile-first action cards.',
-    image: 'https://images.unsplash.com/photo-1584515933487-779824d29309?w=400&h=250&fit=crop',
-    videoUrl: 'https://assets.mixkit.co/videos/preview/mixkit-flashing-light-of-an-ambulance-car-in-the-night-42407-large.mp4',
-    technologies: ['React', 'JavaScript', 'Geolocation API'],
-    liveUrl: 'https://anwarhossen-dev.github.io/B12-A5-Emergency-Hotline',
-    githubUrl: 'https://github.com/anwarhossen-dev/B12-A5-Emergency-Hotline',
-    featured: false
-  },
-  {
-    id: 7,
-    title: 'Green-Earth',
-    category: 'Frontend',
-    shortDescription: 'Environmental sustainability platform featuring interactive data visualization and carbon footprint awareness tools.',
-    description: 'Green-Earth is an innovative environmental awareness and sustainability platform dedicated to promoting eco-friendly practices and environmental conservation. This comprehensive web application features interactive environmental data visualization and carbon footprint calculators.',
-    problem: 'Sustainability initiatives often fail to engage visitors when environmental impact data is presented as static text.',
-    solution: 'Created an interactive React frontend with visual eco-metrics, tree-planting catalog filtering, and responsive cart workflows.',
-    impact: 'Made environmental action measurable and engaging through interactive data cards and smooth user flows.',
-    image: 'https://i.ibb.co.com/rGXZMmbW/Green.png',
-    videoUrl: 'https://assets.mixkit.co/videos/preview/mixkit-wind-turbines-on-a-sunny-day-43340-large.mp4',
-    technologies: ['React', 'JavaScript', 'Data Visualization'],
-    liveUrl: 'https://anwarhossen-dev.github.io/B12A06-Green-Earth',
-    githubUrl: 'https://github.com/anwarhossen-dev/B12A06-Green-Earth',
-    featured: false
-  },
-  {
-    id: 6,
-    title: 'Admission-info',
-    category: 'ASP.NET',
-    shortDescription: 'Structured student admission portal for managing academic records, verification status, and enrollment progress.',
-    description: 'This project focuses on organizing and managing admission-related information in a structured and efficient way. It includes student personal details, academic background, document verification status, and admission progress tracking.',
-    problem: 'Manual admission intake forms led to incomplete student records and slow verification cycles.',
-    solution: 'Designed a structured Bootstrap 5 and JavaScript portal with validated intake fields and persistent progress tracking.',
-    impact: 'Standardized student data collection and made verification status easy to audit at a glance.',
-    image: 'https://i.ibb.co/5gtFGXHh/admission.png',
-    videoUrl: 'https://assets.mixkit.co/videos/preview/mixkit-hand-of-a-man-typing-on-a-computer-keyboard-40482-large.mp4',
-    technologies: ['JavaScript', 'Bootstrap 5', 'Local Storage'],
-    liveUrl: 'https://anwarhossen-dev.github.io/Admission-info/',
-    githubUrl: 'https://github.com/anwarhossen-dev/Admission-info',
-    featured: false
   }
 ];
 
@@ -249,7 +183,7 @@ export const EXPERIENCE = [
       "Developed 15+ ASP.NET Core web applications with clean architecture",
       "Designed and optimized MS SQL Server databases for improved performance",
       "Implemented RESTful APIs using ASP.NET Core Web API",
-      "Improved application performance by 40% through code optimization and database tuning",
+      "Improved application performance by 80% through code optimization and database tuning",
       "Collaborated with cross-functional teams using Agile methodologies"
     ],
     technologies: ["ASP.NET Core", "C#", "MS SQL Server", "Entity Framework", "Azure", "REST APIs"],
@@ -296,7 +230,7 @@ export const SERVICES = [
     badge: "Development",
     metrics: [
       { label: "Projects Delivered", value: "15+" },
-      { label: "Performance Boost", value: "40%" }
+      { label: "Performance Boost", value: "80%" }
     ],
     ctaText: "Inquire Development",
     ctaHref: "#contact"

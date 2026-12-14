@@ -11,8 +11,8 @@ const SplashScreen = ({ finishLoading }) => {
       setIsMounted(false);
       setTimeout(() => {
         finishLoading();
-      }, 250);
-    }, 800);
+      }, 300);
+    }, 900);
 
     return () => clearTimeout(timer);
   }, [finishLoading]);
@@ -27,19 +27,12 @@ const SplashScreen = ({ finishLoading }) => {
           initial={{ opacity: 1 }}
           exit={{ 
             opacity: 0, 
-            scale: 1.05,
-            filter: "blur(12px)", 
             transition: { duration: 0.3, ease: "easeInOut" } 
           }}
         >
           {/* Ambient Glowing Gradient Orbs */}
           <div className="absolute inset-0 pointer-events-none flex items-center justify-center">
-            <motion.div
-              initial={{ scale: 0.8, opacity: 0 }}
-              animate={{ scale: 1.2, opacity: 0.3 }}
-              transition={{ duration: 1 }}
-              className="w-[350px] h-[350px] md:w-[500px] md:h-[500px] rounded-full bg-gradient-to-r from-cyan-500 via-blue-600 to-purple-600 blur-3xl"
-            />
+            <div className="w-[320px] h-[320px] md:w-[460px] md:h-[460px] rounded-full bg-gradient-to-r from-cyan-500/20 via-blue-600/20 to-purple-600/20 blur-2xl" />
           </div>
 
           {/* Centered Content Container */}
@@ -47,9 +40,8 @@ const SplashScreen = ({ finishLoading }) => {
             
             {/* Smart Rotating Circle Avatar Frame */}
             <motion.div
-              initial={{ opacity: 0, scale: 0.7, y: 20 }}
+              initial={false}
               animate={{ opacity: 1, scale: 1, y: 0 }}
-              transition={{ duration: 0.5, delay: 0.05, ease: "easeOut" }}
               className="relative mb-6 flex items-center justify-center"
             >
               {/* Outer Glowing Rotating Ring */}
@@ -71,6 +63,8 @@ const SplashScreen = ({ finishLoading }) => {
                 <img 
                   src={PERSONAL_INFO.anwarImage || PERSONAL_INFO.profileImage} 
                   alt="MD. Anwar Hossen Profile" 
+                  loading="eager"
+                  fetchpriority="high"
                   className="w-full h-full object-cover rounded-full border-2 border-slate-950"
                 />
               </div>
@@ -79,9 +73,8 @@ const SplashScreen = ({ finishLoading }) => {
             {/* Centered Main Name Typography */}
             <motion.div
               className="relative overflow-hidden py-1 mb-2"
-              initial={{ opacity: 0, y: 15 }}
+              initial={false}
               animate={{ opacity: 1, y: 0 }}
-              transition={{ duration: 0.5, delay: 0.15 }}
             >
               <h1 className="text-3xl sm:text-5xl md:text-6xl font-black tracking-[0.2em] uppercase text-transparent bg-clip-text bg-gradient-to-r from-cyan-300 via-sky-100 to-purple-300 drop-shadow-[0_0_35px_rgba(6,182,212,0.7)] font-sans">
                 {name}
@@ -91,16 +84,14 @@ const SplashScreen = ({ finishLoading }) => {
             {/* Glowing Accent Line */}
             <motion.div
               className="w-32 md:w-48 h-[3px] bg-gradient-to-r from-transparent via-cyan-400 to-transparent rounded-full shadow-[0_0_20px_rgba(34,211,238,0.9)] my-3"
-              initial={{ scaleX: 0 }}
+              initial={false}
               animate={{ scaleX: 1 }}
-              transition={{ duration: 0.5, delay: 0.2 }}
             />
 
             {/* Subtitle Badge */}
             <motion.div
-              initial={{ opacity: 0, y: 10 }}
+              initial={false}
               animate={{ opacity: 1, y: 0 }}
-              transition={{ duration: 0.5, delay: 0.25 }}
               className="mt-2 inline-flex items-center gap-2 px-5 py-1.5 rounded-full bg-cyan-500/10 border border-cyan-400/30 backdrop-blur-md shadow-[0_0_20px_rgba(6,182,212,0.2)]"
             >
               <span className="w-2 h-2 rounded-full bg-cyan-400 animate-ping" />

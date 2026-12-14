@@ -34,9 +34,9 @@ export const HeroSection = ({ onOpenBooking }) => {
       <div className="w-full flex flex-col lg:flex-row items-center justify-center gap-8 lg:gap-12">
         {/* 1. Content Section (Left) */}
         <motion.div
-          initial={{ opacity: 0, x: -50 }}
+          initial={false}
           animate={{ opacity: 1, x: 0 }}
-          transition={{ duration: 0.8, ease: "easeOut" }}
+          transition={{ duration: 0.4, ease: "easeOut" }}
           className="flex-1 w-full text-left space-y-6 order-2 lg:order-1 relative z-10 lg:pt-2"
         >
           <div className="flex flex-wrap items-center gap-4"> 
@@ -185,9 +185,9 @@ export const HeroSection = ({ onOpenBooking }) => {
 
         {/* 2. Profile Section (Right) */}
         <motion.div
-          initial={{ opacity: 0, scale: 0.8 }}
+          initial={false}
           animate={{ opacity: 1, scale: 1 }}
-          transition={{ duration: 1, ease: "easeOut" }}
+          transition={{ duration: 0.5, ease: "easeOut" }}
           className="flex-1 w-full flex justify-center items-center relative order-1 lg:order-2"
         >
           <div className="relative w-[250px] h-[250px] xs:w-[290px] xs:h-[290px] sm:w-[420px] sm:h-[420px] perspective-1000">

@@ -12,10 +12,12 @@ export default defineConfig({
     }),
   ],
   vite: {
+    optimizeDeps: {
+      include: ['react-github-calendar'],
+    },
     ssr: {
       noExternal: [
         'react-icons',
-        'react-simple-typewriter',
         'react-github-calendar',
       ],
     },

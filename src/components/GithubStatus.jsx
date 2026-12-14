@@ -60,7 +60,8 @@ const GithubStatus = ({ username }) => {
         }
 
         const response = await fetch(`/api/github?username=${username}`);
-        if (!response.ok) return;
+        const contentType = response.headers.get('content-type') || '';
+        if (!response.ok || !contentType.includes('application/json')) return;
 
         const { user: userData, repos: reposData, events: eventsData } = await response.json();
 
