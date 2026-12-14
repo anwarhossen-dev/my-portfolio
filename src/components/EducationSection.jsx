@@ -157,10 +157,26 @@ const EducationSection = () => {
                           </p>
                         )}
 
-                        <div className="inline-flex items-center gap-1.5 px-3 py-1 rounded-lg bg-cyan-500/10 text-cyan-400 border border-cyan-500/20 text-xs font-semibold">
+                        <div className="inline-flex items-center gap-1.5 px-3 py-1 rounded-lg bg-cyan-500/10 text-cyan-400 border border-cyan-500/20 text-xs font-semibold mb-3">
                           <span className="material-icons-outlined text-xs">school</span>
                           <span>Field: {edu.field}</span>
                         </div>
+
+                        {Array.isArray(edu.keywords) && edu.keywords.length > 0 && (
+                          <div className="flex flex-wrap gap-1.5">
+                            {edu.keywords.map((kw, kIdx) => (
+                              <span
+                                key={kIdx}
+                                className="inline-flex items-center gap-1 px-2.5 py-1 rounded-full bg-slate-100 dark:bg-slate-800/80 border border-slate-200 dark:border-slate-700/80 text-[11px] font-semibold text-slate-700 dark:text-slate-300"
+                              >
+                                <span className="material-icons-outlined text-[12px] text-cyan-500">
+                                  {getSkillIcon(kw)}
+                                </span>
+                                {kw}
+                              </span>
+                            ))}
+                          </div>
+                        )}
                       </div>
                     </div>
                   </motion.div>
