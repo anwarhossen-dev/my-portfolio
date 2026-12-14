@@ -30,19 +30,36 @@ const BookingModal = ({ isOpen, onClose }) => {
     setStatus('');
 
     try {
-      const response = await fetch('https://formsubmit.co/ajax/anwarhossendeveloper21@gmail.com', {
-        method: 'POST',
-        headers: { 'Content-Type': 'application/json', Accept: 'application/json' },
-        body: JSON.stringify({
-          _subject: `Consultation request from ${name}`,
-          name,
-          email,
-          preferred_date: preferredDate || 'Flexible',
-          timezone: timeZone,
-          agenda: agenda || 'General project consultation',
-          _template: 'table'
-        })
-      });
+      const web3Key = import.meta.env.VITE_WEB3FORMS_KEY;
+      const useWeb3 = Boolean(web3Key && !web3Key.includes('your') && web3Key.length > 5);
+
+      const response = useWeb3
+        ? await fetch('https://api.web3forms.com/submit', {
+            method: 'POST',
+            headers: { 'Content-Type': 'application/json', Accept: 'application/json' },
+            body: JSON.stringify({
+              access_key: web3Key,
+              from_name: `${name} via Portfolio Booking`,
+              subject: `Consultation request from ${name}`,
+              name,
+              email,
+              replyto: email,
+              message: `Preferred Date: ${preferredDate || 'Flexible'}\nTimezone: ${timeZone}\nAgenda: ${agenda || 'General project consultation'}`
+            })
+          })
+        : await fetch('https://formsubmit.co/ajax/anwarhossendeveloper21@gmail.com', {
+            method: 'POST',
+            headers: { 'Content-Type': 'application/json', Accept: 'application/json' },
+            body: JSON.stringify({
+              _subject: `Consultation request from ${name}`,
+              name,
+              email,
+              preferred_date: preferredDate || 'Flexible',
+              timezone: timeZone,
+              agenda: agenda || 'General project consultation',
+              _template: 'table'
+            })
+          });
 
       const result = await response.json().catch(() => ({}));
       if (!response.ok || !(result.success === true || result.success === 'true')) {

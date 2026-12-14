@@ -15,6 +15,7 @@ const ContactSection = ({ onOpenBooking }) => {
   });
 
   const [isSubmitting, setIsSubmitting] = useState(false);
+  const [submitStatus, setSubmitStatus] = useState(null);
 
   useEffect(() => {
     const publicKey = import.meta.env.VITE_EMAILJS_PUBLIC_KEY;
@@ -88,18 +89,23 @@ const ContactSection = ({ onOpenBooking }) => {
       // 1. Try Web3Forms (Only if a REAL key is provided in .env)
       if (!sentSuccessfully && isReal(web3Key)) {
         try {
+          const controller = new AbortController();
+          const timeoutId = setTimeout(() => controller.abort(), 10000);
           const web3Response = await fetch("https://api.web3forms.com/submit", {
             method: "POST",
             headers: { "Content-Type": "application/json", "Accept": "application/json" },
+            signal: controller.signal,
             body: JSON.stringify({
               access_key: web3Key,
               name: formData.name,
               email: formData.email,
-              subject: formData.subject,
+              replyto: formData.email,
+              subject: `Portfolio Inquiry from ${formData.name}: ${formData.subject}`,
               message: formData.message,
-              from_name: "Portfolio Visitor"
+              from_name: `${formData.name} via Portfolio`
             }),
           });
+          clearTimeout(timeoutId);
           const web3Data = await web3Response.json();
           if (web3Data.success) {
             sentSuccessfully = true;
@@ -226,8 +232,7 @@ const ContactSection = ({ onOpenBooking }) => {
   };
 
   const showNotification = (message, type) => {
-    // Fallback if no notification system is integrated yet
-    alert(message);
+    setSubmitStatus({ message, type });
   };
 
   const sendWhatsApp = () => {
@@ -522,6 +527,23 @@ const ContactSection = ({ onOpenBooking }) => {
                 placeholder="Tell me about your project or just say hello..."
               ></textarea>
             </motion.div>
+
+            {submitStatus && (
+              <div
+                role="status"
+                className={`p-4 rounded-xl text-sm font-semibold border ${
+                  submitStatus.type === 'success'
+                    ? 'bg-emerald-500/10 border-emerald-500/30 text-emerald-700 dark:text-emerald-300'
+                    : submitStatus.type === 'warning'
+                    ? 'bg-amber-500/10 border-amber-500/30 text-amber-700 dark:text-amber-300'
+                    : submitStatus.type === 'error'
+                    ? 'bg-rose-500/10 border-rose-500/30 text-rose-700 dark:text-rose-300'
+                    : 'bg-cyan-500/10 border-cyan-500/30 text-cyan-700 dark:text-cyan-300'
+                }`}
+              >
+                {submitStatus.message}
+              </div>
+            )}
 
             <motion.button
               type="submit"
