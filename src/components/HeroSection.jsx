@@ -1,4 +1,4 @@
-import { useEffect, useRef, lazy, Suspense } from 'react';
+import { useEffect, useRef } from 'react';
 import { PERSONAL_INFO, SOCIAL_LINKS } from '../constants';
 import { scrollToElement } from '../utils';
 import { trackEvent } from '../utils/analytics';
@@ -7,8 +7,7 @@ import { motion } from 'framer-motion';
 import { FaReact, FaGithub, FaLinkedinIn, FaWhatsapp, FaVideo, FaRocket, FaFileAlt } from 'react-icons/fa';
 import { SiNodedotjs } from 'react-icons/si';
 import { MdEmail } from 'react-icons/md';
-
-const GithubStatus = lazy(() => import('./GithubStatus'));
+import GithubStatus from './GithubStatus';
 
 export const HeroSection = ({ onOpenBooking }) => {
   const handleContactClick = (e) => {
@@ -47,9 +46,7 @@ export const HeroSection = ({ onOpenBooking }) => {
               </span>
               <span className="text-[10px] font-black uppercase tracking-widest">Available for Projects</span> 
             </div>
-            <Suspense fallback={null}>
-              <GithubStatus username="anwarhossen-dev" />
-            </Suspense>
+            <GithubStatus username="anwarhossen-dev" />
           </div>
 
           <div className="space-y-4">

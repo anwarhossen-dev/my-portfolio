@@ -1,4 +1,4 @@
-import { useEffect, useState, Suspense, lazy } from 'react';
+import { useEffect, useState, Suspense, lazy, startTransition } from 'react';
 import ErrorBoundary from './components/ErrorBoundary.jsx';
 import SplashScreen from './components/SplashScreen.jsx';
 import CosmicBackground from './components/CosmicBackground.jsx';
@@ -42,10 +42,10 @@ function App() {
 
     // Defer non-critical floating widgets until browser is idle
     if (typeof window !== 'undefined' && 'requestIdleCallback' in window) {
-      const idleId = window.requestIdleCallback(() => setShowWidgets(true), { timeout: 1500 });
+      const idleId = window.requestIdleCallback(() => startTransition(() => setShowWidgets(true)), { timeout: 1500 });
       return () => window.cancelIdleCallback(idleId);
     }
-    const timer = setTimeout(() => setShowWidgets(true), 800);
+    const timer = setTimeout(() => startTransition(() => setShowWidgets(true)), 800);
     return () => clearTimeout(timer);
   }, []);
 

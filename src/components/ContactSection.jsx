@@ -54,8 +54,9 @@ const ContactSection = ({ onOpenBooking }) => {
       let sentSuccessfully = false;
       let usedService = '';
 
-      // 0. Try Netlify Forms (Works automatically if hosted on Netlify, no API keys needed!)
-      if (import.meta.env.PROD) {
+      // 0. Try Netlify Forms (Only when hosted on Netlify to avoid 405 errors on Vercel/static hosts)
+      const isNetlifyHost = typeof window !== 'undefined' && window.location.hostname.endsWith('.netlify.app');
+      if (import.meta.env.PROD && isNetlifyHost) {
         try {
           const netlifyResponse = await fetch("/", {
             method: "POST",
