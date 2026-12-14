@@ -30,40 +30,63 @@ const BookingModal = ({ isOpen, onClose }) => {
     setStatus('');
 
     try {
-      const web3Key = import.meta.env.VITE_WEB3FORMS_KEY;
-      const useWeb3 = Boolean(web3Key && !web3Key.includes('your') && web3Key.length > 5);
+      let sent = false;
 
-      const response = useWeb3
-        ? await fetch('https://api.web3forms.com/submit', {
+      if (import.meta.env.PROD) {
+        try {
+          const apiRes = await fetch('/api/contact', {
             method: 'POST',
             headers: { 'Content-Type': 'application/json', Accept: 'application/json' },
             body: JSON.stringify({
-              access_key: web3Key,
-              from_name: `${name} via Portfolio Booking`,
-              subject: `Consultation request from ${name}`,
               name,
               email,
-              replyto: email,
+              subject: `Consultation request from ${name}`,
               message: `Preferred Date: ${preferredDate || 'Flexible'}\nTimezone: ${timeZone}\nAgenda: ${agenda || 'General project consultation'}`
             })
-          })
-        : await fetch('https://formsubmit.co/ajax/anwarhossendeveloper21@gmail.com', {
-            method: 'POST',
-            headers: { 'Content-Type': 'application/json', Accept: 'application/json' },
-            body: JSON.stringify({
-              _subject: `Consultation request from ${name}`,
-              name,
-              email,
-              preferred_date: preferredDate || 'Flexible',
-              timezone: timeZone,
-              agenda: agenda || 'General project consultation',
-              _template: 'table'
-            })
           });
+          if (apiRes.ok) {
+            const apiData = await apiRes.json().catch(() => ({}));
+            if (apiData.success) sent = true;
+          }
+        } catch (_) {}
+      }
 
-      const result = await response.json().catch(() => ({}));
-      if (!response.ok || !(result.success === true || result.success === 'true')) {
-        throw new Error('The request could not be confirmed by the email service.');
+      if (!sent) {
+        const web3Key = import.meta.env.VITE_WEB3FORMS_KEY;
+        const useWeb3 = Boolean(web3Key && !web3Key.includes('your') && web3Key.length > 5);
+
+        const response = useWeb3
+          ? await fetch('https://api.web3forms.com/submit', {
+              method: 'POST',
+              headers: { 'Content-Type': 'application/json', Accept: 'application/json' },
+              body: JSON.stringify({
+                access_key: web3Key,
+                from_name: `${name} via Portfolio Booking`,
+                subject: `Consultation request from ${name}`,
+                name,
+                email,
+                replyto: email,
+                message: `Preferred Date: ${preferredDate || 'Flexible'}\nTimezone: ${timeZone}\nAgenda: ${agenda || 'General project consultation'}`
+              })
+            })
+          : await fetch('https://formsubmit.co/ajax/anwarhossendeveloper21@gmail.com', {
+              method: 'POST',
+              headers: { 'Content-Type': 'application/json', Accept: 'application/json' },
+              body: JSON.stringify({
+                _subject: `Consultation request from ${name}`,
+                name,
+                email,
+                preferred_date: preferredDate || 'Flexible',
+                timezone: timeZone,
+                agenda: agenda || 'General project consultation',
+                _template: 'table'
+              })
+            });
+
+        const result = await response.json().catch(() => ({}));
+        if (!response.ok || !(result.success === true || result.success === 'true')) {
+          throw new Error('The request could not be confirmed by the email service.');
+        }
       }
 
       trackEvent('booking_request_submitted', { booking_provider: 'email_request' });

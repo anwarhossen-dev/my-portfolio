@@ -55,9 +55,33 @@ const ContactSection = ({ onOpenBooking }) => {
       let sentSuccessfully = false;
       let usedService = '';
 
-      // 0. Try Netlify Forms (Only when hosted on Netlify to avoid 405 errors on Vercel/static hosts)
+      // 0. Try Direct Gmail SMTP via Vercel Serverless Function (/api/contact)
+      if (import.meta.env.PROD) {
+        try {
+          const controller = new AbortController();
+          const timeoutId = setTimeout(() => controller.abort(), 10000);
+          const apiResponse = await fetch("/api/contact", {
+            method: "POST",
+            headers: { "Content-Type": "application/json", "Accept": "application/json" },
+            signal: controller.signal,
+            body: JSON.stringify(formData),
+          });
+          clearTimeout(timeoutId);
+          if (apiResponse.ok) {
+            const apiData = await apiResponse.json().catch(() => ({}));
+            if (apiData.success) {
+              sentSuccessfully = true;
+              usedService = 'Gmail Direct';
+            }
+          }
+        } catch (err) {
+          console.warn("Direct Gmail API unavailable, trying fallback:", err);
+        }
+      }
+
+      // 0b. Try Netlify Forms (Only when hosted on Netlify to avoid 405 errors on Vercel/static hosts)
       const isNetlifyHost = typeof window !== 'undefined' && window.location.hostname.endsWith('.netlify.app');
-      if (import.meta.env.PROD && isNetlifyHost) {
+      if (!sentSuccessfully && import.meta.env.PROD && isNetlifyHost) {
         try {
           const netlifyResponse = await fetch("/", {
             method: "POST",
