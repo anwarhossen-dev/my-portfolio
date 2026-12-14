@@ -9,10 +9,12 @@ const BookingModal = ({ isOpen, onClose }) => {
   const timeZone = Intl.DateTimeFormat().resolvedOptions().timeZone || 'Asia/Dhaka';
   const [name, setName] = useState('');
   const [email, setEmail] = useState('');
-  const [preferredDate, setPreferredDate] = useState('');
+  const [preferredDate, setPreferredDate] = useState(() => new Date(Date.now() + 86400000).toLocaleDateString('en-CA'));
+  const [preferredTime, setPreferredTime] = useState('20:00');
   const [agenda, setAgenda] = useState('');
   const [submitting, setSubmitting] = useState(false);
   const [status, setStatus] = useState('');
+  const [confirmedMeeting, setConfirmedMeeting] = useState(null);
 
   useEffect(() => {
     if (isOpen) trackEvent('booking_modal_open');
@@ -28,9 +30,11 @@ const BookingModal = ({ isOpen, onClose }) => {
     event.preventDefault();
     setSubmitting(true);
     setStatus('');
+    setConfirmedMeeting(null);
 
     try {
       let sent = false;
+      let meetingData = null;
 
       if (import.meta.env.PROD) {
         try {
@@ -38,15 +42,21 @@ const BookingModal = ({ isOpen, onClose }) => {
             method: 'POST',
             headers: { 'Content-Type': 'application/json', Accept: 'application/json' },
             body: JSON.stringify({
+              type: 'booking',
               name,
               email,
-              subject: `Consultation request from ${name}`,
-              message: `Preferred Date: ${preferredDate || 'Flexible'}\nTimezone: ${timeZone}\nAgenda: ${agenda || 'General project consultation'}`
+              preferredDate,
+              preferredTime,
+              timeZone,
+              agenda: agenda || 'General project consultation'
             })
           });
           if (apiRes.ok) {
             const apiData = await apiRes.json().catch(() => ({}));
-            if (apiData.success) sent = true;
+            if (apiData.success) {
+              sent = true;
+              meetingData = apiData;
+            }
           }
         } catch (_) {}
       }
@@ -66,7 +76,7 @@ const BookingModal = ({ isOpen, onClose }) => {
                 name,
                 email,
                 replyto: email,
-                message: `Preferred Date: ${preferredDate || 'Flexible'}\nTimezone: ${timeZone}\nAgenda: ${agenda || 'General project consultation'}`
+                message: `Preferred Date: ${preferredDate || 'Flexible'}\nPreferred Time: ${preferredTime}\nTimezone: ${timeZone}\nAgenda: ${agenda || 'General project consultation'}`
               })
             })
           : await fetch('https://formsubmit.co/ajax/anwarhossendeveloper21@gmail.com', {
@@ -77,6 +87,7 @@ const BookingModal = ({ isOpen, onClose }) => {
                 name,
                 email,
                 preferred_date: preferredDate || 'Flexible',
+                preferred_time: preferredTime,
                 timezone: timeZone,
                 agenda: agenda || 'General project consultation',
                 _template: 'table'
@@ -89,11 +100,15 @@ const BookingModal = ({ isOpen, onClose }) => {
         }
       }
 
-      trackEvent('booking_request_submitted', { booking_provider: 'email_request' });
-      setStatus('Your consultation request was sent. This is a request, not a confirmed appointment. I will email you to confirm an available time and share the Google Meet invitation.');
+      trackEvent('booking_request_submitted', { booking_provider: meetingData ? 'gmail_smtp_instant' : 'email_request' });
+      if (meetingData?.meetingLink) {
+        setConfirmedMeeting(meetingData);
+        setStatus(`Meeting scheduled for ${meetingData.scheduledDate} at ${meetingData.scheduledTime}! A confirmation email with the video meeting link and calendar invite (.ics) has been sent to both you and Anwar.`);
+      } else {
+        setStatus('Your consultation request was sent. I will email you to confirm an available time and share the meeting invitation.');
+      }
       setName('');
       setEmail('');
-      setPreferredDate('');
       setAgenda('');
     } catch (error) {
       setStatus('We could not verify delivery of your request. Please email anwarhossendeveloper21@gmail.com directly.');
@@ -164,18 +179,38 @@ const BookingModal = ({ isOpen, onClose }) => {
                 <input required type="email" maxLength={254} value={email} onChange={e => setEmail(e.target.value)} autoComplete="email" className="w-full rounded-xl border border-slate-700 bg-slate-800 px-3 py-3 text-sm text-white outline-none focus:border-cyan-500" placeholder="you@example.com" />
               </label>
             </div>
-            <label className="block text-xs font-semibold text-slate-300">
-              <span className="mb-2 flex items-center gap-2"><FaClock /> Preferred date (optional)</span>
-              <input type="date" min={new Date().toLocaleDateString('en-CA')} value={preferredDate} onChange={e => setPreferredDate(e.target.value)} className="w-full rounded-xl border border-slate-700 bg-slate-800 px-3 py-3 text-sm text-white outline-none focus:border-cyan-500" />
-            </label>
+            <div className="grid gap-3 sm:grid-cols-2">
+              <label className="block text-xs font-semibold text-slate-300">
+                <span className="mb-2 flex items-center gap-2"><FaCalendarAlt /> Meeting date</span>
+                <input required type="date" min={new Date().toLocaleDateString('en-CA')} value={preferredDate} onChange={e => setPreferredDate(e.target.value)} className="w-full rounded-xl border border-slate-700 bg-slate-800 px-3 py-3 text-sm text-white outline-none focus:border-cyan-500" />
+              </label>
+              <label className="block text-xs font-semibold text-slate-300">
+                <span className="mb-2 flex items-center gap-2"><FaClock /> Meeting time</span>
+                <input required type="time" value={preferredTime} onChange={e => setPreferredTime(e.target.value)} className="w-full rounded-xl border border-slate-700 bg-slate-800 px-3 py-3 text-sm text-white outline-none focus:border-cyan-500" />
+              </label>
+            </div>
             <label className="block text-xs font-semibold text-slate-300">
               Project or meeting topic (optional)
               <textarea rows={3} maxLength={2000} value={agenda} onChange={e => setAgenda(e.target.value)} className="mt-2 w-full rounded-xl border border-slate-700 bg-slate-800 px-3 py-3 text-sm text-white outline-none focus:border-cyan-500" placeholder="Briefly describe what you would like to discuss..." />
             </label>
             <button disabled={submitting} type="submit" className="w-full rounded-xl bg-gradient-to-r from-cyan-500 to-blue-600 px-5 py-3 font-bold text-white transition hover:brightness-110 disabled:cursor-not-allowed disabled:opacity-60">
-              {submitting ? 'Sending request...' : 'Request a consultation'}
+              {submitting ? 'Scheduling meeting...' : 'Schedule Meeting & Get Link'}
             </button>
-            {status && <p role="status" aria-live="polite" className="rounded-xl border border-slate-700 bg-slate-800 p-3 text-sm text-slate-200">{status}</p>}
+            {status && (
+              <div role="status" aria-live="polite" className="space-y-3 rounded-xl border border-slate-700 bg-slate-800 p-4 text-sm text-slate-200">
+                <p>{status}</p>
+                {confirmedMeeting?.meetingLink && (
+                  <a
+                    href={confirmedMeeting.meetingLink}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="inline-flex items-center gap-2 rounded-lg bg-emerald-500 px-4 py-2 text-xs font-bold text-white hover:bg-emerald-400"
+                  >
+                    <FaVideo /> Join Video Meeting Now <FaExternalLinkAlt className="text-[10px]" />
+                  </a>
+                )}
+              </div>
+            )}
           </form>
 
           <p className="mt-4 text-center text-xs text-slate-500">
