@@ -42,6 +42,10 @@ MD. Anwar Hossen is a Software Engineer and Full-Stack Web Developer with 2+ yea
 - Enterprise ERP & HRM System (Next.js / React.js / Express.js / Prisma / PostgreSQL): Enterprise Resource Planning & Human Resource Management platform for employee, attendance, payroll, and role-based workflows. Live: https://quadbond.com
 - Local Chef Bazaar (E-commerce / MERN Stack): Full-stack food marketplace with JWT auth, Stripe payments, real-time order tracking, and Chef/Admin dashboards. Live: https://local-chef-bazaar-pied.vercel.app/
 - ARTIFY Website (MERN Stack / React / Node.js / MongoDB): Creative artwork showcase and content moderation platform with role-based access. Live: https://tubular-sundae-69af35.netlify.app
+- CareerTrack (Next.js / PostgreSQL / Prisma): Full-stack student admission, document verification, and progress tracking platform. Live: https://careertrack-frontend-puce.vercel.app/
+- Emergency-Hotline (JavaScript / Geolocation): Rapid-access emergency response directory. Live: https://anwarhossen-dev.github.io/B12-A5-Emergency-Hotline
+- Green-Earth (Frontend / React): Sustainability and environmental awareness platform. Live: https://anwarhossen-dev.github.io/B12A06-Green-Earth
+- Admission-info (ASP.NET / Bootstrap 5): Structured student admission and record management portal. Live: https://anwarhossen-dev.github.io/Admission-info/
 
 ## Experience
 - Jr. Programmer at Genuine Technology & Research Ltd. (Jan 2025 – Present): Developed 15+ ASP.NET Core web applications, designed MS SQL Server databases, built REST APIs, and improved performance by 80%.
