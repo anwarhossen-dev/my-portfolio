@@ -147,9 +147,15 @@ const EducationSection = () => {
                           </span>
                         </div>
                         
-                        <p className="text-sm font-medium text-slate-600 dark:text-slate-400 mb-3">
+                        <p className="text-sm font-medium text-slate-600 dark:text-slate-400 mb-2">
                           {edu.institution}
                         </p>
+
+                        {edu.details && (
+                          <p className="text-xs sm:text-sm text-slate-600 dark:text-slate-400 leading-relaxed mb-3">
+                            {edu.details}
+                          </p>
+                        )}
 
                         <div className="inline-flex items-center gap-1.5 px-3 py-1 rounded-lg bg-cyan-500/10 text-cyan-400 border border-cyan-500/20 text-xs font-semibold">
                           <span className="material-icons-outlined text-xs">school</span>
